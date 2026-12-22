@@ -1,0 +1,19 @@
+{
+    "name": "Starter",
+    "slug": "starter",
+    "version": "1.0.0",
+    "author": "Isiplay",
+    "description": "Contoh tema: satu stylesheet tambahan, satu tampilan yang diganti, dan warna bawaan. Salin folder ini untuk mulai membuat tema sendiri.",
+    "requires": "2.0.0",
+    "styles": ["assets/css/theme.css"],
+    "colors": {
+        "background-primary": "#0f172a",
+        "background-secondary": "#1e293b",
+        "primary-color": "#38bdf8",
+        "secondary-color": "#0ea5e9",
+        "primary-color-text": "#f8fafc",
+        "background-button": "#0284c7",
+        "background-button-hover": "#0369a1",
+        "button-color-text": "#ffffff"
+    }
+}

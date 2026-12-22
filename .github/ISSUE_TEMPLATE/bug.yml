@@ -1,0 +1,33 @@
+name: Laporan bug
+description: Ada yang tidak jalan semestinya. / Something doesn't work.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Isu ini publik. **Jangan** tempel API key, password, isi `.env`, atau data pelanggan.
+        Masalah keamanan: pakai tab Security → Report a vulnerability.
+  - type: textarea
+    id: what
+    attributes:
+      label: Apa yang terjadi?
+      description: Langkah-langkahnya, hasil yang kamu harapkan, dan yang muncul.
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes:
+      label: Versi Isiplay
+      description: Lihat admin → Sistem → Pembaruan.
+      placeholder: 2.1.0
+    validations: {required: true}
+  - type: input
+    id: hosting
+    attributes:
+      label: Hosting dan versi PHP
+      placeholder: cPanel, PHP 8.3, MariaDB 10.6
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Bagian terkait dari admin → Sistem → Log Sistem. Hapus dulu data pribadi.
+      render: text

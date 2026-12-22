@@ -1,0 +1,84 @@
+
+
+.my-btn-secondary{
+    background: transparent;
+    border: solid 1px #000000;
+    color: #000000;
+  }
+  
+  .my-btn-secondary:hover{
+    background: #000;
+    color: #fff;
+  }
+  
+  .nav-style-1 .list-group-item{
+    background: transparent;
+    border: none;
+    font-size: 12px;
+  }
+
+.slick-slide{
+	padding: 0rem 1rem;
+}
+
+/* LEGACY SLIDER */
+
+#slider .slick-dots li button:before {
+  font-size:20px;
+  color:white;
+}
+#slider{
+  width:100%;
+  /* padding-top: 20px; */
+  text-align:center;
+  height: auto;
+  margin-bottom: 50px;
+}
+
+#slider .slick-active.slick-center{
+  filter: grayscale(0);
+  opacity: 1.0 !important;
+}
+#slider .slick-active.slick-center img{
+  transform: scale(1.0);
+}
+
+#slider .slick-slide.slick-current.slick-active img{
+  filter: grayscale(0);
+  opacity: 1.0 !important;
+}
+
+#slider .slick-initialized .slick-slide{
+  display: block;
+  aspect-ratio: 8 / 3;
+  height: auto;
+  border-radius: 0.5rem;
+  padding: 0px;
+  margin: 0px 10px;
+}
+
+#slider .slick-list.draggable{
+  border-radius: 1rem;
+}
+
+#slider .carousel{
+  width:90%;
+  margin:0px auto;
+}
+
+#slider .slick-slide{
+  margin:10px;
+}
+
+#slider .slick-slide img{
+  width: 100%;
+  object-fit: cover;
+  height: auto;
+  aspect-ratio: 8 / 3;
+  border-radius: .8rem;
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+  
+  

@@ -1,0 +1,10 @@
+name: Usulan fitur
+description: Fitur, distributor, atau payment gateway baru. / Feature request.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Apa yang kamu butuhkan, dan untuk apa?
+      description: Untuk distributor atau payment gateway, sertakan tautan dokumentasi API-nya.
+    validations: {required: true}

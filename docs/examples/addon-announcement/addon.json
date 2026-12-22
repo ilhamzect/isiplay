@@ -1,0 +1,12 @@
+{
+    "name": "Pengumuman",
+    "slug": "announcement",
+    "version": "1.0.0",
+    "author": "Isiplay",
+    "description": "Contoh add-on: section beranda \"Pengumuman\" dan satu halaman admin. Salin folder ini untuk mulai membuat add-on sendiri.",
+    "requires": "2.0.0",
+    "provider": "Isiplay\\Announcement\\AnnouncementServiceProvider",
+    "autoload": {
+        "Isiplay\\Announcement\\": "src/"
+    }
+}

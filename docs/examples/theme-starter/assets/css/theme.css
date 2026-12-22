@@ -1,0 +1,13 @@
+/* Loaded after Isiplay's own stylesheets, so these rules win.
+   Colours come from CSS variables (admin → Tampilan Toko), e.g. var(--primary-color). */
+
+.itemCard, .home-faq details, .home-banner img {
+    border-radius: 18px !important;
+}
+
+.starter-text {
+    border: 1px solid var(--primary-color);
+    border-radius: 18px;
+    padding: 28px 24px;
+    background: var(--background-secondary);
+}

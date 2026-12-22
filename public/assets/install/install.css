@@ -1,0 +1,121 @@
+/* Install wizard — Editorial look (ink on white, Unbounded headings, pill
+   buttons, one purple block). Self-contained: it doesn't depend on the admin
+   theme setting, which doesn't exist before the store is installed. */
+.install-page {
+  --ink: #141414; --muted: #5c5c5c; --line: #e4e4e4; --soft: #f4f4f4;
+  --block: #8a4ccf; --mint: #86d9d6; --danger: #b3261e; --ok: #1d6b3e;
+  --display: "Unbounded", "Inter", ui-sans-serif, system-ui, sans-serif;
+  background: #fff; color: var(--ink);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+}
+.install { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+.install-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 22px; border-bottom: 1.5px solid var(--ink); margin-bottom: 28px; }
+.install-head .tag { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+
+/* Steps: numbered dots on a line. Done = ink, current = the purple block. */
+.stepper { display: grid; grid-template-columns: repeat(6, 1fr); margin: 0 0 32px; padding: 0; list-style: none; counter-reset: step; }
+.stepper li { position: relative; text-align: center; font-size: 12.5px; color: var(--muted); }
+.stepper li::before { content: ""; position: absolute; top: 15px; left: -50%; right: 50%; height: 1.5px; background: var(--line); z-index: 0; }
+.stepper li:first-child::before { display: none; }
+.stepper .dot { position: relative; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; margin: 0 auto 8px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; font-weight: 600; font-size: 13px; }
+.stepper .done { color: var(--ink); }
+.stepper .done::before, .stepper .now::before { background: var(--ink); }
+.stepper .done .dot { background: var(--ink); border-color: var(--ink); color: #fff; }
+.stepper .now { color: var(--ink); font-weight: 600; }
+.stepper .now .dot { background: var(--block); border-color: var(--block); color: #fff; }
+
+.install-card { border: 1.5px solid var(--ink); padding: 36px 36px 32px; background: #fff; }
+.install h1 { font-family: var(--display); font-weight: 300; font-size: 32px; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 10px; }
+.install .lead { color: var(--muted); margin: 0 0 26px; max-width: 56ch; }
+.install .field label { font-weight: 600; font-size: 13px; color: var(--ink); }
+.install .input { border: 1px solid #cfcfcf; border-radius: 10px; padding: 11px 13px; background: #fff; color: var(--ink); font: inherit; }
+.install .input:focus { outline: 2px solid var(--block); outline-offset: 1px; border-color: var(--ink); }
+.install .btn { border: 1.5px solid var(--ink); border-radius: 999px; padding: 11px 22px; font: inherit; font-weight: 500; background: #fff; color: var(--ink); }
+.install .btn:hover { background: var(--soft); }
+.install .btn-primary, .install .btn-primary:hover { background: var(--ink); color: #fff; }
+.install .alert { border-radius: 0; border: 1.5px solid currentColor; }
+.install .alert-error { background: #fbe9e7; color: var(--danger); }
+
+.check-list { list-style: none; margin: 0 0 26px; padding: 0; border-top: 1.5px solid var(--ink); }
+.check-list li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.check-list .good { color: var(--ok); }
+.check-list .good::before { content: "✓ "; }
+.check-list .bad { color: var(--danger); font-weight: 600; }
+.check-list .bad::before { content: "✕ "; }
+code.block { display: block; padding: 14px 16px; background: var(--soft); border-left: 3px solid var(--block); overflow-x: auto; font-size: 13px; margin: 0 0 24px; }
+.install-foot { margin-top: 22px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+  .install { padding-top: 24px; }
+  .install-card { padding: 24px 20px; border-left: 0; border-right: 0; }
+  .install h1 { font-size: 26px; }
+  .stepper li span:not(.dot) { display: none; }   /* numbers only on phones */
+  .install .row-2 { grid-template-columns: 1fr; }
+}
+
+/* ── Loading screen while a step runs ─────────────────────────────────── */
+.install-loading { position: fixed; inset: 0; z-index: 50; background: rgba(255,255,255,.97); display: grid; place-items: center; padding: 24px; animation: il-fade .25s ease-out; overflow: hidden; }
+.install-loading[hidden] { display: none; }
+body.is-loading { overflow: hidden; }
+.il-stage { position: relative; width: min(520px, 100%); text-align: center; }
+
+/* The "+" from the Isiplay logo, turning a quarter at a time. */
+.il-mark { position: relative; width: 132px; height: 132px; margin: 0 auto 34px; }
+.il-mark .halo { position: absolute; inset: 0; border-radius: 50%; background: var(--mint); animation: il-pulse 1.6s ease-in-out infinite; }
+.il-mark .plus { position: absolute; inset: 30px; animation: il-turn 1.6s cubic-bezier(.7,-0.4,.3,1.4) infinite; }
+.il-mark .plus::before, .il-mark .plus::after { content: ""; position: absolute; background: var(--block); border-radius: 999px; }
+.il-mark .plus::before { left: 50%; top: 0; bottom: 0; width: 22px; margin-left: -11px; }
+.il-mark .plus::after { top: 50%; left: 0; right: 0; height: 22px; margin-top: -11px; }
+.il-mark .orbit { position: absolute; inset: -18px; border: 1.5px dashed var(--ink); border-radius: 50%; animation: il-spin 9s linear infinite; }
+.il-mark .orbit::after { content: ""; position: absolute; top: -6px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: var(--ink); }
+
+.il-title { font-family: var(--display); font-weight: 300; font-size: 28px; letter-spacing: -0.03em; line-height: 1.15; min-height: 1.2em; margin: 0 0 8px; }
+.il-title.in { animation: il-rise .45s cubic-bezier(.2,.8,.2,1); }
+.il-note { color: var(--muted); font-size: 14px; margin: 0 0 26px; }
+
+.il-steps { list-style: none; margin: 0 auto 26px; padding: 0; display: inline-grid; gap: 8px; text-align: left; }
+.il-steps li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #a3a3a3; transition: color .3s; }
+.il-steps .tick { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #cfcfcf; display: grid; place-items: center; font-size: 11px; line-height: 1; flex: none; transition: all .3s; }
+.il-steps .now { color: var(--ink); font-weight: 600; }
+.il-steps .now .tick { border-color: var(--block); border-top-color: transparent; animation: il-spin .8s linear infinite; }
+.il-steps .done { color: var(--ink); }
+.il-steps .done .tick { background: var(--ink); border-color: var(--ink); color: #fff; }
+.il-steps .done .tick::before { content: "✓"; }
+
+.il-bar { height: 3px; background: var(--line); overflow: hidden; width: 220px; margin: 0 auto; }
+.il-bar::before { content: ""; display: block; height: 100%; width: 40%; background: var(--ink); animation: il-slide 1.2s ease-in-out infinite; }
+
+/* Bits of a top-up store drifting around the mark. */
+.il-float { position: absolute; font-size: 13px; font-weight: 600; padding: 7px 13px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; white-space: nowrap; animation: il-drift 5s ease-in-out infinite; }
+.il-float.f1 { top: -6%; left: -14%; }
+.il-float.f2 { top: 6%; right: -16%; animation-delay: -1.2s; background: var(--mint); }
+.il-float.f3 { top: 38%; left: -22%; animation-delay: -2.4s; }
+.il-float.f4 { top: 30%; right: -20%; animation-delay: -3.1s; background: var(--ink); color: #fff; }
+.il-dot { position: absolute; width: 14px; height: 14px; border-radius: 50%; animation: il-drift 6s ease-in-out infinite; }
+.il-dot.d1 { top: 18%; left: 2%; background: var(--block); }
+.il-dot.d2 { top: 52%; right: 4%; background: var(--mint); animation-delay: -2s; }
+.il-dot.d3 { top: -12%; right: 22%; width: 9px; height: 9px; background: var(--ink); animation-delay: -4s; }
+
+@keyframes il-fade { from { opacity: 0; } }
+@keyframes il-turn { 0%, 20% { transform: rotate(0); } 60%, 100% { transform: rotate(90deg); } }
+@keyframes il-pulse { 0%, 100% { transform: scale(.86); opacity: .55; } 50% { transform: scale(1); opacity: 1; } }
+@keyframes il-spin { to { transform: rotate(360deg); } }
+@keyframes il-rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes il-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+@keyframes il-drift { 0%, 100% { transform: translate(0, 0) rotate(-2deg); } 50% { transform: translate(6px, -12px) rotate(2deg); } }
+
+@media (max-width: 640px) {
+  .il-float { display: none; }
+  .il-title { font-size: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .install-loading *, .install-loading { animation: none !important; }
+}
+
+.install-fix { border: 1.5px solid var(--ink); background: #fff8e6; padding: 16px 18px; margin: 0 0 22px; font-size: 14px; }
+.install-fix p { margin: 8px 0; }
+.install-fix code.block { margin: 8px 0; }
+.install .alert-ok { background: #e7f6f5; color: #14532d; }
+.install .alert-warn { background: #fff6d6; color: #5c4400; border-color: #e0b400; margin-bottom: 18px; }
+.install .alert-warn summary { cursor: pointer; font-weight: 600; }

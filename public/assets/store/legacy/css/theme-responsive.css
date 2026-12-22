@@ -1,0 +1,77 @@
+@media(max-width: 768px){
+    .sliderMobile img{
+        height: 28vh;
+    }
+
+    .product-item img.isiplay-mainImage{
+        height: 170px !important;
+        border-radius: 10px;
+    }
+    .isiplay-title h5{
+        font-size: 12px;
+    }
+    .isiplay-product-item{
+        margin-bottom: 16px;
+    }
+    .header-navbar{
+        padding: 0px;
+    }
+    .navbar-brand img{
+        max-width: 100px !important;
+    }
+    .instant-title span{
+        font-size: 12px;
+    }
+    .instant-card-option{
+        height: min-content;
+        min-height: 90%;
+        flex-wrap: wrap;
+    }
+    .instant-disc-card span{
+        margin-top: 0;
+        border-radius: 0px 1em 0px 1em;
+    }
+    .instant-title h6{
+        max-width: 75%;
+        line-height: 1rem;
+    }
+    .instant-bank-img{
+        max-width: 100%;
+        object-fit: contain;
+    }
+    .instant-bank-option-disabled p, .instant-bank-option p{
+        font-size: 10px;
+    }
+    .confirmationModal, .confirmationModal .card .card-body{
+        width: 100%;
+    }
+    .confirmationModal .card{
+        width: 95%;
+    }
+
+    .searchPanel{
+        position: relative;
+        width: 85vw;
+        color: #000;
+    }
+    .searchIconGame{
+        border-color: #000;
+    }
+
+}
+
+@media(min-width: 768px){
+    .instant-title{
+        width: 75%;
+    }
+    .mobileSearch{
+        display: none;
+    }
+    .isiplay-title h5{
+        font-size: 14px;
+    }
+    .sliderDesktop {
+        display: block;
+        /* height: 60vh; */
+    }
+}

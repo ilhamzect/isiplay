@@ -1,0 +1,60 @@
+/* COMPONENT PRODUCT */
+
+/* PRODUCT */
+
+.product-thumbnail{
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+
+.product-item{
+    border: none;
+}
+
+.product-item img{
+    aspect-ratio: 1/1;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.product-item:hover .product-item-text{
+    opacity: 100%;
+    transition: opacity 0.5s;
+    /* display: block; */
+}
+
+.product-item-text{
+    /* From https://css.glass */
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 0px;
+    box-shadow: 0 4px 30px rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    margin-top: -180px;
+    padding: 15px 15px;
+    border: solid 1px #ffffff;
+    /* display: none; */
+    opacity: 0%;
+    transition: opacity 0.5s;
+}
+
+.product-item .card-body{
+    padding: 0px;
+}
+
+.sold-out{
+    position: absolute;
+    padding: 8px 15px;
+    background: #000;
+    color: #fff;
+    margin-top: 15px;
+    margin-right: 15px;
+    right: 0;
+}
+
+.mediaBuilder{
+    width: 100%;
+  }
+  

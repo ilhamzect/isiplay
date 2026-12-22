@@ -1,0 +1,1140 @@
+h1,
+h2,
+h3,
+h4,
+h5,
+a,
+span,
+p {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+div {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+#app{
+  min-height: 100vh;
+  margin-bottom: 50px;
+}
+
+.img-footer img {
+  height: 100px;
+  width: auto;
+}
+
+#goTop{
+  /* display: none; */
+  color: #fff;
+  background: #000000;
+  box-shadow: -2px 4px 20px 1px #0000003d;
+  border-radius: .8rem;
+  text-align: center;
+  cursor: pointer;
+  padding: 0px;
+}
+
+.skip-install{
+  position: fixed;
+right: 30px;
+  top: 20px;
+}
+
+#slider{
+	height: 500px;
+}
+
+.slider-wrapper .sliderDesktop{
+	padding : 2rem;
+	border-radius: 2rem;
+	text-align : center;
+	display : flex;
+	justify-content : center;
+}
+
+.slider-wrapper .slider-img img{
+	height: 400px;
+	object-fit: cover;
+	border-radius : 2rem;
+	width : 90%;
+}
+
+.main-header{
+  margin-top: 20px;
+}
+
+
+/* HEADER */
+/* .slider-wrapper{
+  position: absolute;
+  width: 100%;
+  top: 0;
+}
+
+
+.header-wrapper{
+  height: 480px;
+} */
+/* END HEADER */
+
+/* PRODUCT */
+
+.product-thumbnail{
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+
+.product-item{
+  border: none;
+}
+
+.product-item img{
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.product-item:hover .product-item-text{
+  opacity: 100%;
+  transition: opacity 0.5s;
+  /* display: block; */
+}
+
+.product-item-text{
+  /* From https://css.glass */
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  margin-top: -180px;
+  padding: 15px 15px;
+  border: solid 1px #ffffff;
+  /* display: none; */
+  opacity: 0%;
+  transition: opacity 0.5s;
+  border-radius: 5px;
+}
+
+.product-item .card-body{
+  padding: 0px;
+}
+
+.product-summary .minQty{
+  display: none;
+}
+
+.product-summary .addQty{
+  display: none;
+}
+
+.product-summary .cart-meta .qty-item{
+  width: auto;
+}
+
+.product-summary .cart-item-img{
+  width: 25%;
+}
+
+.product-summary .cart-item-img img{
+  height: 86px;
+}
+
+.slideRL{
+  -webkit-animation: slideRight 0.5s forwards;
+  animation: slideRight 0.5s forwards;
+}
+
+.form-control{
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  border-radius: 0.6rem;
+  padding: 0.6rem 1rem;
+}
+
+.form-select{
+  border-radius: 0.6rem;
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  padding: 0.6rem 1rem;
+}
+
+.form-select:focus{
+  /* From https://css.glass */
+  background: transparent;
+}
+
+
+.mobile-menu .sidebar-mobile ul li a{
+  text-transform: capitalize;
+}
+
+.sidebar-mobile{
+  margin-top: 0px;
+}
+
+.form-control:focus {
+  color: #212529;
+  background-color: #fff !important;
+  border-color: #b6b3b3;
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgb(97 98 99 / 25%);
+}
+
+.select2-container--default .select2-selection--single{
+  background-color: #fff !important;
+  border-radius: 0.6rem !important;
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  padding: 0.6rem 1rem;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow{
+  top: 5px !important;
+  right: 8px !important;
+}
+
+/* END PRODUCT */
+
+/* CART */
+.cart-summary{
+  width: 400px;
+  height: 100vh;
+  position: fixed;
+  background: #fff;
+  border-left: solid 1px #8e8d8d;
+  top: 0 ;
+  right: -500px;
+  z-index: 99999;
+  padding: 20px;
+  display: none;
+}
+
+/* END CART */
+
+/* CHECKOUT */
+.checkout-summary{
+  background: #fff;
+}
+.checkout-shipping-rate{
+  border-radius: 5px;
+  /* padding: 10px 10px; */
+  padding: 0.4em 0.5em 0.4em 2em;
+  border: solid 1px #ddd;
+}
+/* END CHECKOUT */
+
+/* MEMBEER */
+.member-pic{
+  width: 80px;
+  height: 80px;
+  border-radius: 50px;
+}
+
+.member-pic-franchise{
+	width: 100%;
+	aspect-ratio: 1/1;
+	border-radius: 50px;
+}
+
+.account-card-clickable:hover{
+	background-color: #e0e0e0;
+}
+  
+
+
+/* END MEMBER */
+
+/* TRACKING */
+
+.order-track {
+  margin-top: 1rem;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+}
+.order-track-step {
+  display: flex;
+  height: 4rem;
+}
+
+.order-track-step.active .order-track-status .order-track-status-dot{
+  background: #000;
+}
+
+.order-track-step.active .order-track-text .order-track-text-stat{
+  color: #000;
+}
+
+.order-track-step:last-child {
+  overflow: hidden;
+  height: 4rem;
+}
+.order-track-step:last-child .order-track-status span:last-of-type {
+  display: none;
+}
+.order-track-status {
+  margin-right: 1.5rem;
+  position: relative;
+}
+.order-track-status-dot {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: #d2d2d2;
+}
+.order-track-status-line {
+  display: block;
+  margin: 0 auto;
+  width: 2px;
+  height: 4.0rem;
+  background: #dfdfdf;
+}
+.order-track-text-stat {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 0px;
+  color: #d2d2d2;
+}
+.order-track-text-sub {
+  font-size: 12px;
+  font-weight: 300;
+}
+.order-track {
+  transition: all 0.3s height 0.3s;
+  transform-origin: top center;
+}
+
+.nav-style-1 .list-group-item{
+  background: transparent;
+  border: none;
+  font-size: 12px;
+}
+.nav-style-1 .list-group-item .item-text, .nav-style-1 .list-group-item.dropdown .dropdown-toggle {
+  color: #000 !important;
+}
+
+.nav-style-1 .list-group-item:hover .item-text, .nav-style-1 .list-group-item.dropdown:hover .dropdown-toggle {
+  color: #ddd !important;
+}
+
+.nav-style-1 .list-group-item .item-text:hover{
+  background: #fff !important;
+  color: #505050 !important;
+}
+
+.dropdown-item{
+  text-wrap: wrap;
+}
+
+
+/* HERO SLIDER */
+
+.slider-img{
+  width: 100%;
+  height: min-content;
+  padding: 10px;
+  margin-bottom: 0px;
+}
+
+.slider-img img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 10px;
+}
+.hero-slider{
+  min-height: 750px;
+  background-size: cover !important;
+  background-position: top center !important;
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  align-items: center;
+  display: none;
+}
+
+.landing-wrapper{
+  margin-top: -270px;
+  background: #fff;
+  width: 590px;
+  position: absolute;
+  padding: 20px;
+  border-radius: 0px 10px 10px 0px;
+}
+
+.hero-slider.slider-active{
+  display: block;
+}
+
+.header-overlap{
+  height: 100vh;
+  background: linear-gradient(0deg, transparent, black);
+  position: absolute;
+  z-index: -1;
+  top: 0;
+}
+
+.hero-slider .slider-item img{
+  /* width: 100%; */
+  max-width: 1000px;
+  padding: 20px;
+  height: 400px;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.video-wrapper{
+  position: fixed;
+  z-index: -1;
+  padding : 0px !important;
+}
+
+.header-navbar .my-btn-secondary-white{
+  color: #000;
+}
+
+#searchForm{
+  display: none;
+}
+
+.slider-loading, .slider-wrapper{
+  /* width: 100%; */
+  height: 300px;
+  border-radius: 20px !important;
+  margin: auto;
+  margin-top: 20px;
+}
+
+.searchPanel{
+  background: #fff;
+  padding: 1rem;
+  position: absolute;
+  width: 380px;
+  border-radius: .5rem;
+  box-shadow: 0px 3px 10px 2px #0000001f;
+  z-index: 1;
+}
+
+.nav-style-1 .list-group-item:hover{
+  background: #eff3f8;
+  border-radius: .4rem;
+}
+/* INSTANT PAGE */
+#filterGame .sidebar-menu-item {
+	border: solid 1px #ddd;
+	padding: .4rem 1.2rem;
+	border-radius: 50px;
+	cursor: pointer;
+}
+
+#filterGame .slick-track{
+	display: flex;
+    gap: 15px;
+}
+
+#filterGame .sidebar-menu-item.active{
+  background: #000;
+  border: none;
+}
+
+#filterGame .sidebar-menu-item.active a{
+  color: #fff;
+}
+
+#filterGame .sidebar-menu-item:hover{
+  background: #ecf2f6;
+  border: none;
+  border: solid 1px #ecf2f6;
+}
+
+#filterGame .sidebar-menu-item:hover a{
+	color: #000 !important;
+  }
+
+.trendingItem {
+  border: solid 1px #ddd;
+  border-radius: .8rem;
+  cursor: pointer;
+  width: 250px;
+  margin-left: 2rem;
+}
+
+.trendingItem:hover{
+  background: #000145;
+  color: #fff;
+}
+
+.trendThumb img{
+  object-fit: cover;
+  width: 100%;
+  border-radius: .7rem 0rem 0rem .7rem;
+  height: 80px;
+  object-position: top;
+}
+
+.christmastSlider{
+  width: 50px;
+  position: absolute;
+  right: 6%;
+  margin-top: 10px;
+}
+
+.christmastSticky{
+  position: fixed;
+  bottom: 0;
+  height: 100px;
+  width: 110px;
+  z-index: 9989;
+  right: 2%;
+}
+
+.christmastStickyLeft{
+  position: fixed;
+  bottom: 0;
+  height: 100px;
+  width: 110px;
+  z-index: 9989;
+  left: 2%;
+}
+
+
+@media (min-width: 576px) {
+  .slider-loading, .slider-wrapper{
+    max-width: 540px;
+  }
+}
+
+@media (min-width: 768px) {
+  .slider-loading, .slider-wrapper {
+    max-width: 720px;
+  }
+  .trendingItem{
+	width: 100%;
+	margin-left: 0px;
+	margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+	.slider-loading{
+		height : 190px;
+	}
+	#slider{
+		padding : 0px;
+		height : 190px;
+	}
+	.slider-wrapper .sliderDesktop{
+		padding : 10px;
+	}
+	.slider-wrapper .slider-img img{
+		height: 140px;
+		object-fit: cover;
+		border-radius : 1rem;
+		width : 100%;
+	}
+  .trendWrapper{
+    display: flex;
+    justify-content: center;
+  }
+  .trendingSlide{
+	width: unset !important;
+  }
+}
+
+@media (min-width: 992px) {
+  .slider-loading, .slider-wrapper{
+    max-width: 960px;
+  }
+}
+@media (min-width: 1200px) {
+  .slider-loading, .slider-wrapper {
+    max-width: 1140px;
+  }
+}
+@media (min-width: 1400px) {
+  .slider-loading, .slider-wrapper{
+    max-width: 1320px;
+  }
+}
+
+
+
+/* SNOW */
+
+.initial-snow {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+  z-index: -1;
+}
+
+.initial-snow > * {
+	font-size: 50px;
+	color: #eaeaea;
+	position: absolute;
+	top: -5vh;
+}
+
+@keyframes snowfall {
+	0% {
+		transform: translate3d(var(--left-ini), 0, 0);
+	}
+
+	100% {
+		transform: translate3d(var(--left-end), 110vh, 0);
+	}
+}
+
+.snow:nth-child(2n) {
+	filter: blur(1px);
+	font-size: 40px;
+}
+
+.snow:nth-child(6n) {
+	filter: blur(2px);
+	font-size: 30px;
+}
+
+.snow:nth-child(10n) {
+	filter: blur(5px);
+	font-size: 30px;
+}
+
+.snow:nth-child(1) {
+	--size: 0.8vw;
+	--left-ini: 0vw;
+	--left-end: -1vw;
+	left: 70vw;
+	animation: snowfall 9s linear infinite;
+	animation-delay: -1s;
+}
+
+.snow:nth-child(2) {
+	--size: 0.2vw;
+	--left-ini: -7vw;
+	--left-end: 10vw;
+	left: 65vw;
+	animation: snowfall 15s linear infinite;
+	animation-delay: -8s;
+}
+
+.snow:nth-child(3) {
+	--size: 1vw;
+	--left-ini: 6vw;
+	--left-end: 6vw;
+	left: 1vw;
+	animation: snowfall 9s linear infinite;
+	animation-delay: -7s;
+}
+
+.snow:nth-child(4) {
+	--size: 0.2vw;
+	--left-ini: -3vw;
+	--left-end: 9vw;
+	left: 88vw;
+	animation: snowfall 14s linear infinite;
+	animation-delay: -5s;
+}
+
+.snow:nth-child(5) {
+	--size: 0.4vw;
+	--left-ini: -2vw;
+	--left-end: -9vw;
+	left: 74vw;
+	animation: snowfall 6s linear infinite;
+	animation-delay: -4s;
+}
+
+.snow:nth-child(6) {
+	--size: 0.2vw;
+	--left-ini: 5vw;
+	--left-end: 1vw;
+	left: 35vw;
+	animation: snowfall 6s linear infinite;
+	animation-delay: -7s;
+}
+
+.snow:nth-child(7) {
+	--size: 0.4vw;
+	--left-ini: -2vw;
+	--left-end: -1vw;
+	left: 27vw;
+	animation: snowfall 10s linear infinite;
+	animation-delay: -8s;
+}
+
+.snow:nth-child(8) {
+	--size: 1vw;
+	--left-ini: -9vw;
+	--left-end: -2vw;
+	left: 69vw;
+	animation: snowfall 8s linear infinite;
+	animation-delay: -8s;
+}
+
+.snow:nth-child(9) {
+	--size: 0.2vw;
+	--left-ini: -1vw;
+	--left-end: -5vw;
+	left: 84vw;
+	animation: snowfall 11s linear infinite;
+	animation-delay: -6s;
+}
+
+.snow:nth-child(10) {
+	--size: 0.2vw;
+	--left-ini: 7vw;
+	--left-end: -9vw;
+	left: 82vw;
+	animation: snowfall 10s linear infinite;
+	animation-delay: -3s;
+}
+
+.snow:nth-child(11) {
+	--size: 0.6vw;
+	--left-ini: -2vw;
+	--left-end: -1vw;
+	left: 48vw;
+	animation: snowfall 10s linear infinite;
+	animation-delay: -1s;
+}
+
+.snow:nth-child(12) {
+	--size: 0.2vw;
+	--left-ini: 5vw;
+	--left-end: 6vw;
+	left: 39vw;
+	animation: snowfall 15s linear infinite;
+	animation-delay: -8s;
+}
+
+.snow:nth-child(13) {
+	--size: 0.2vw;
+	--left-ini: 6vw;
+	--left-end: 5vw;
+	left: 3vw;
+	animation: snowfall 9s linear infinite;
+	animation-delay: -8s;
+}
+
+.snow:nth-child(14) {
+	--size: 0.8vw;
+	--left-ini: -5vw;
+	--left-end: -2vw;
+	left: 49vw;
+	animation: snowfall 11s linear infinite;
+	animation-delay: -8s;
+}
+
+.snow:nth-child(15) {
+	--size: 0.6vw;
+	--left-ini: 10vw;
+	--left-end: 4vw;
+	left: 77vw;
+	animation: snowfall 7s linear infinite;
+	animation-delay: -4s;
+}
+
+.snow:nth-child(16) {
+	--size: 0.8vw;
+	--left-ini: -3vw;
+	--left-end: 1vw;
+	left: 86vw;
+	animation: snowfall 14s linear infinite;
+	animation-delay: -8s;
+}
+
+.snow:nth-child(17) {
+	--size: 1vw;
+	--left-ini: 6vw;
+	--left-end: -7vw;
+	left: 18vw;
+	animation: snowfall 9s linear infinite;
+	animation-delay: -6s;
+}
+
+.snow:nth-child(18) {
+	--size: 1vw;
+	--left-ini: -9vw;
+	--left-end: 4vw;
+	left: 64vw;
+	animation: snowfall 13s linear infinite;
+	animation-delay: -7s;
+}
+
+.snow:nth-child(19) {
+	--size: 1vw;
+	--left-ini: 2vw;
+	--left-end: -7vw;
+	left: 52vw;
+	animation: snowfall 15s linear infinite;
+	animation-delay: -9s;
+}
+
+.snow:nth-child(20) {
+	--size: 0.4vw;
+	--left-ini: 0vw;
+	--left-end: 8vw;
+	left: 5vw;
+	animation: snowfall 8s linear infinite;
+	animation-delay: -9s;
+}
+
+.snow:nth-child(21) {
+	--size: 0.6vw;
+	--left-ini: -9vw;
+	--left-end: -2vw;
+	left: 10vw;
+	animation: snowfall 12s linear infinite;
+	animation-delay: -3s;
+}
+
+.snow:nth-child(22) {
+	--size: 0.8vw;
+	--left-ini: -3vw;
+	--left-end: -8vw;
+	left: 54vw;
+	animation: snowfall 11s linear infinite;
+	animation-delay: -9s;
+}
+
+.snow:nth-child(23) {
+	--size: 0.6vw;
+	--left-ini: -7vw;
+	--left-end: -8vw;
+	left: 20vw;
+	animation: snowfall 6s linear infinite;
+	animation-delay: -3s;
+}
+
+.snow:nth-child(24) {
+	--size: 0.4vw;
+	--left-ini: 10vw;
+	--left-end: -4vw;
+	left: 68vw;
+	animation: snowfall 10s linear infinite;
+	animation-delay: -8s;
+}
+
+.snow:nth-child(25) {
+	--size: 1vw;
+	--left-ini: 3vw;
+	--left-end: 5vw;
+	left: 90vw;
+	animation: snowfall 7s linear infinite;
+	animation-delay: -9s;
+}
+
+.snow:nth-child(26) {
+	--size: 1vw;
+	--left-ini: -7vw;
+	--left-end: 5vw;
+	left: 71vw;
+	animation: snowfall 13s linear infinite;
+	animation-delay: -2s;
+}
+
+.snow:nth-child(27) {
+	--size: 0.6vw;
+	--left-ini: 9vw;
+	--left-end: 4vw;
+	left: 2vw;
+	animation: snowfall 15s linear infinite;
+	animation-delay: -5s;
+}
+
+.snow:nth-child(28) {
+	--size: 1vw;
+	--left-ini: -5vw;
+	--left-end: 3vw;
+	left: 23vw;
+	animation: snowfall 12s linear infinite;
+	animation-delay: -1s;
+}
+
+.snow:nth-child(29) {
+	--size: 0.4vw;
+	--left-ini: -2vw;
+	--left-end: -1vw;
+	left: 39vw;
+	animation: snowfall 14s linear infinite;
+	animation-delay: -9s;
+}
+
+.snow:nth-child(30) {
+	--size: 0.6vw;
+	--left-ini: -9vw;
+	--left-end: -5vw;
+	left: 76vw;
+	animation: snowfall 10s linear infinite;
+	animation-delay: -5s;
+}
+
+.snow:nth-child(31) {
+	--size: 0.4vw;
+	--left-ini: -5vw;
+	--left-end: 3vw;
+	left: 14vw;
+	animation: snowfall 8s linear infinite;
+	animation-delay: -5s;
+}
+
+.snow:nth-child(32) {
+	--size: 0.2vw;
+	--left-ini: 5vw;
+	--left-end: -1vw;
+	left: 86vw;
+	animation: snowfall 10s linear infinite;
+	animation-delay: -9s;
+}
+
+.snow:nth-child(33) {
+	--size: 0.4vw;
+	--left-ini: -3vw;
+	--left-end: 10vw;
+	left: 66vw;
+	animation: snowfall 6s linear infinite;
+	animation-delay: -6s;
+}
+
+.snow:nth-child(34) {
+	--size: 1vw;
+	--left-ini: -3vw;
+	--left-end: 6vw;
+	left: 75vw;
+	animation: snowfall 14s linear infinite;
+	animation-delay: -9s;
+}
+
+.snow:nth-child(35) {
+	--size: 1vw;
+	--left-ini: -6vw;
+	--left-end: 7vw;
+	left: 22vw;
+	animation: snowfall 7s linear infinite;
+	animation-delay: -5s;
+}
+
+.snow:nth-child(36) {
+	--size: 1vw;
+	--left-ini: 3vw;
+	--left-end: 4vw;
+	left: 10vw;
+	animation: snowfall 11s linear infinite;
+	animation-delay: -10s;
+}
+
+.snow:nth-child(37) {
+	--size: 0.6vw;
+	--left-ini: 2vw;
+	--left-end: 10vw;
+	left: 95vw;
+	animation: snowfall 13s linear infinite;
+	animation-delay: -6s;
+}
+
+.snow:nth-child(38) {
+	--size: 0.8vw;
+	--left-ini: 5vw;
+	--left-end: 8vw;
+	left: 34vw;
+	animation: snowfall 9s linear infinite;
+	animation-delay: -10s;
+}
+
+.snow:nth-child(39) {
+	--size: 0.8vw;
+	--left-ini: 4vw;
+	--left-end: 0vw;
+	left: 80vw;
+	animation: snowfall 11s linear infinite;
+	animation-delay: -2s;
+}
+
+.snow:nth-child(40) {
+	--size: 0.8vw;
+	--left-ini: 1vw;
+	--left-end: -7vw;
+	left: 45vw;
+	animation: snowfall 11s linear infinite;
+	animation-delay: -4s;
+}
+
+.snow:nth-child(41) {
+	--size: 0.2vw;
+	--left-ini: 9vw;
+	--left-end: 10vw;
+	left: 82vw;
+	animation: snowfall 8s linear infinite;
+	animation-delay: -2s;
+}
+
+.snow:nth-child(42) {
+	--size: 1vw;
+	--left-ini: 9vw;
+	--left-end: -9vw;
+	left: 22vw;
+	animation: snowfall 10s linear infinite;
+	animation-delay: -6s;
+}
+
+.snow:nth-child(43) {
+	--size: 0.6vw;
+	--left-ini: 5vw;
+	--left-end: 8vw;
+	left: 66vw;
+	animation: snowfall 11s linear infinite;
+	animation-delay: -1s;
+}
+
+.snow:nth-child(44) {
+	--size: 0.6vw;
+	--left-ini: -5vw;
+	--left-end: -2vw;
+	left: 75vw;
+	animation: snowfall 12s linear infinite;
+	animation-delay: -4s;
+}
+
+.snow:nth-child(45) {
+	--size: 0.2vw;
+	--left-ini: 0vw;
+	--left-end: 3vw;
+	left: 2vw;
+	animation: snowfall 7s linear infinite;
+	animation-delay: -5s;
+}
+
+.snow:nth-child(46) {
+	--size: 0.2vw;
+	--left-ini: 8vw;
+	--left-end: -3vw;
+	left: 94vw;
+	animation: snowfall 8s linear infinite;
+	animation-delay: -9s;
+}
+
+.snow:nth-child(47) {
+	--size: 0.6vw;
+	--left-ini: -6vw;
+	--left-end: -9vw;
+	left: 95vw;
+	animation: snowfall 11s linear infinite;
+	animation-delay: -4s;
+}
+
+.snow:nth-child(48) {
+	--size: 0.2vw;
+	--left-ini: -5vw;
+	--left-end: 6vw;
+	left: 34vw;
+	animation: snowfall 10s linear infinite;
+	animation-delay: -6s;
+}
+
+.snow:nth-child(49) {
+	--size: 0.8vw;
+	--left-ini: 4vw;
+	--left-end: 8vw;
+	left: 22vw;
+	animation: snowfall 12s linear infinite;
+	animation-delay: -10s;
+}
+
+.snow:nth-child(50) {
+	--size: 0.2vw;
+	--left-ini: -4vw;
+	--left-end: 4vw;
+	left: 100vw;
+	animation: snowfall 14s linear infinite;
+	animation-delay: -9s;
+}
+
+
+.isiplay-profile-card{
+    background: linear-gradient(45deg, #000000, #051875);
+    border: none;
+    color: #fff;
+    height: 140px;
+}
+
+.descriptionOption.collapsed #descriptionArrow{
+	transform: rotate(-90deg);
+}
+
+.sla-text{
+	color: #fff;
+    font-size: 10px;
+    background: #464646;
+    width: max-content;
+    padding: .1rem .5rem;
+    border-radius: 50px;
+    margin-top: 8px;
+}
+
+.sla-text img{
+	width: 12px;
+	margin-right: 3px;
+}
+
+.showmoreBtn{
+	background: transparent;
+    border: none !important;
+}
+
+.showmoreBtn span{
+	background: #000000;
+    padding: .6rem 1.2rem;
+    border-radius: 50px;
+    color: #fff;
+}
+
+.showmoreBtn span:hover{
+	background: #2d2d2d;
+    padding: .6rem 1.2rem;
+    border-radius: 50px;
+    color: #ffffff;
+}
+
+.card-post-isiplay{
+	border: solid 1px #ddd;
+    background: #fff;
+    border-radius: 1rem;
+    color: #000;
+}
+
+.card-post-isiplay .cp-category{
+	padding: .6rem .6rem;
+    display: flex;
+    gap: 8px;
+}
+
+.card-post-isiplay .cp-category span{
+	background: #000000;
+    padding: .4rem .8rem;
+    border-radius: 50px;
+    color: #fff;
+}
+.card-post-isiplay .cp-img img{
+	border-radius: 1rem
+}
+.card-post-isiplay .cp-title{
+	padding: 0rem .8rem;
+	color: #000;
+}
+.card-post-isiplay .cp-title h5, .card-post-isiplay .cp-title p{
+	color: #000 !important;
+}
+
+.post-content .featured-img img{
+    border-radius: 1rem;
+}
+
+.slick-slide{
+	padding: 0rem 2rem;
+}

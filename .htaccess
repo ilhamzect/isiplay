@@ -1,0 +1,20 @@
+# Isiplay extracted straight into a web root (shared hosting):
+# every request goes into public/, nothing else in this folder is ever served.
+# Works in a subfolder too (example.com/toko/). When the domain already points
+# at public/, this file is never read.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^((?!public/).*)$ public/$1 [L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    # Without mod_rewrite nothing can be routed — refuse to serve the source tree.
+    Require all denied
+</IfModule>
+
+<FilesMatch "^(\.env.*|\.git.*|\.ht.*|artisan|composer\.(json|lock)|.*\.(md|lock|log|sqlite))$">
+    Require all denied
+</FilesMatch>

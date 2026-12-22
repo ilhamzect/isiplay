@@ -1,0 +1,9 @@
+{
+    "name": "Editorial",
+    "slug": "editorial",
+    "version": "1.0.0",
+    "author": "Isiplay",
+    "description": "Tema bawaan Isiplay: tinta hitam di atas putih, tombol pill, font Unbounded untuk judul. Beranda mengikuti section builder: slider, trending, lalu daftar game.",
+    "styles": ["assets/css/editorial.css"],
+    "scripts": []
+}
