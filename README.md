@@ -1,119 +1,120 @@
-# Isiplay
+# Isiplay: script website top up game gratis dan open source
 
-**Self-hosted game top-up store.** Install it on your own hosting, connect the
-distributors and payment gateways you already have accounts with, and run your
-store from a built-in admin panel. One install = one store. No SaaS, no
-middleman: credentials, money and customers stay yours.
+**Buat website top up game milikmu sendiri.** Pasang Isiplay di hostingmu,
+hubungkan distributor dan payment gateway dari akunmu sendiri, lalu kelola toko
+lewat admin panel bawaan. Satu instalasi = satu toko. Bukan SaaS dan tanpa
+perantara: API key, uang, dan data pelanggan tetap milikmu.
 
-> Status: **v2 beta**. The core flow works end to end. Midtrans and Xendit were
-> tried with sandbox accounts; most other adapters have mainly been tested
-> against faked HTTP. Try a small real order before you open your store.
-> See [docs/ROADMAP.md](docs/ROADMAP.md).
+> Status: **v2 beta**. Alur utamanya sudah jalan dari awal sampai akhir.
+> Midtrans dan Xendit sudah dicoba dengan akun sandbox; sebagian besar adapter
+> lain baru diuji dengan HTTP tiruan. Coba dulu satu pesanan kecil sungguhan
+> sebelum membuka toko. Lihat [docs/ROADMAP.md](docs/ROADMAP.md).
 
-Download, changelog and user guide (Indonesian): [isiplay.dev](https://isiplay.dev).
+Unduhan, changelog, dan panduan pemakaian: [isiplay.dev](https://isiplay.dev).
 
-## Features
+## Fitur
 
-- **Storefront**: game catalog, checkout with account-ID check, payment page
-  (QR / VA / manual transfer / wallet balance), order tracking, price list,
-  articles, static pages, member area (wallet top-up, membership levels,
-  affiliate links, coins).
-- **Admin panel**: dashboard, orders, customers, catalog ("Etalase") with
-  inline editing and bulk actions, POS, pricing rules and tiered markup,
-  articles, store theme colours, notification templates, staff
-  roles.
-- **Distributors**: Digiflazz, VCGamers, manual fulfilment.
-  Multiple distributors per product with automatic fallback.
-- **Payments**: Midtrans (Core API + Snap), Xendit, Winpay (SNAP BI), manual bank
-  transfer, wallet balance.
-- **Notifications**: WhatsApp (Fonnte) and email (SMTP), editable templates.
-- **Homepage editor**: add, reorder and hide sections (favourites, trending,
-  all games, game grid per type, banners, text, FAQ, latest articles).
-- **No-terminal install**: extract the zip into `public_html`, open the
-  domain, follow the wizard. No command line, no Composer. Built for
-  MySQL/MariaDB on ordinary shared hosting.
-- **Themes and add-ons**: install from a zip in admin. A
-  theme can restyle the store or replace any storefront view; an add-on is a
-  Laravel service provider with hooks into the admin menu, homepage sections
-  and layouts.
-- **Works without cron**: scheduled work (payment polling, order status,
-  catalog sync) runs from store visits until you add the one cron line.
+- **Halaman toko**: katalog game, checkout dengan cek ID akun, halaman
+  pembayaran (QR / VA / transfer manual / saldo), lacak pesanan, daftar harga,
+  artikel, halaman statis, dan area member (isi saldo, level membership, link
+  afiliasi, coin).
+- **Admin panel**: dashboard, pesanan, pelanggan, katalog ("Etalase") yang bisa
+  diedit langsung dan massal, POS, aturan harga dan markup bertingkat, artikel,
+  warna tema toko, template notifikasi, dan role staf.
+- **Distributor**: Digiflazz, VCGamers, dan proses manual. Satu produk bisa
+  punya beberapa distributor, dengan fallback otomatis.
+- **Pembayaran**: Midtrans (Core API + Snap), Xendit, Winpay (SNAP BI), transfer
+  bank manual, dan saldo.
+- **Notifikasi**: WhatsApp (Fonnte) dan email (SMTP), template bisa diedit.
+- **Editor homepage**: tambah, urutkan, dan sembunyikan section (favorit,
+  trending, semua game, grid game per tipe, banner, teks, FAQ, artikel terbaru).
+- **Pasang tanpa terminal**: ekstrak zip ke `public_html`, buka domain, ikuti
+  wizard. Tanpa command line, tanpa Composer. Dibuat untuk MySQL/MariaDB di
+  shared hosting biasa.
+- **Tema dan add-on**: pasang dari zip di admin. Tema bisa mengubah gaya toko
+  atau mengganti view halaman toko mana pun; add-on adalah service provider
+  Laravel dengan hook ke menu admin, section homepage, dan layout.
+- **Jalan tanpa cron**: tugas terjadwal (cek pembayaran, status pesanan, sync
+  katalog) berjalan dari kunjungan ke toko sampai kamu menambahkan satu baris
+  cron.
 
-The admin and storefront UI are in Indonesian.
+Tampilan admin dan toko berbahasa Indonesia.
 
-## Requirements
+## Kebutuhan server
 
-- PHP 8.2+ with `pdo_mysql`, `gd` or `imagick`, plus `openssl`,
+- PHP 8.2+ dengan `pdo_mysql`, `gd` atau `imagick`, serta `openssl`,
   `mbstring`, `curl`, `fileinfo`, `bcmath`, `zip`, `ctype`, `json`, `tokenizer`,
-  `xml` (the installer checks them)
-- MySQL 5.7+ or MariaDB 10.3+ (SQLite is only for the test suite and local
-  development)
-- Apache with `mod_rewrite` (LiteSpeed works too) for the extract-and-go
-  install; on Nginx point the domain at `public/`
-- Composer only when installing from source
-- A cron entry is recommended but optional
+  `xml` (diperiksa oleh installer)
+- MySQL 5.7+ atau MariaDB 10.3+ (SQLite hanya untuk test dan development lokal)
+- Apache dengan `mod_rewrite` (LiteSpeed juga bisa) untuk cara pasang
+  ekstrak-langsung-jalan; di Nginx arahkan domain ke `public/`
+- Composer hanya bila memasang dari source
+- Cron disarankan, tapi tidak wajib
 
-## Install
+## Cara pasang
 
-### From a release zip (hosting)
+### Dari zip rilis (hosting)
 
-1. Create an empty MySQL database and user in your hosting panel.
-2. Download `isiplay-<version>.zip` from [isiplay.dev](https://isiplay.dev/update), upload it to `public_html` (or a
-   subfolder) and extract it there. The root `.htaccess` sends every request
-   into `public/` and keeps the rest of the files private.
-3. Open your domain and follow the wizard. Only `storage/` and
-   `public/uploads/` need to be writable by the web server; `.env` never
-   does (the wizard saves its settings, including `APP_KEY`, in
-   `storage/install.json`). It walks you through: server check → database → store & owner account →
-   distributor → payment → done.
-4. Recommended: add the cron line shown at the end (and on the admin
-   dashboard until it runs):
+1. Buat database MySQL kosong beserta user-nya di panel hosting.
+2. Unduh `isiplay-<versi>.zip` dari [isiplay.dev](https://isiplay.dev/update),
+   upload ke `public_html` (atau subfolder), lalu ekstrak di sana. File
+   `.htaccess` di root mengarahkan semua request ke `public/` dan menjaga file
+   lainnya tetap privat.
+3. Buka domainmu dan ikuti wizard: cek server → database → toko & akun owner →
+   distributor → pembayaran → selesai. Hanya `storage/` dan `public/uploads/`
+   yang perlu bisa ditulis oleh web server; `.env` tidak pernah perlu (wizard
+   menyimpan pengaturannya, termasuk `APP_KEY`, di `storage/install.json`).
+4. Disarankan: tambahkan baris cron yang tampil di akhir wizard (dan di
+   dashboard admin sampai cron berjalan):
    ```
    * * * * * cd /path/to/isiplay && php artisan schedule:run >> /dev/null 2>&1
    ```
-   Until then the store runs the same work from visitor traffic.
+   Sebelum itu, toko menjalankan tugas yang sama dari kunjungan pengunjung.
 
-On Nginx, or if you can choose the document root, point the domain at the
-`public/` folder instead.
+Di Nginx, atau kalau kamu bisa memilih document root, arahkan domain ke folder
+`public/`.
 
-### From source (development)
+### Dari source (development)
 
 ```bash
 git clone https://github.com/ilhamzect/isiplay.git && cd isiplay
 composer install
 cp .env.example .env
-# set APP_ENV=local, APP_DEBUG=true
-mysql -e "CREATE DATABASE isiplay"   # or create it in phpMyAdmin / your panel
-php artisan serve           # open http://127.0.0.1:8000/install, pick MySQL
-php artisan isiplay:demo    # optional: sample games and payment methods
+# isi APP_ENV=local, APP_DEBUG=true
+mysql -e "CREATE DATABASE isiplay"   # atau buat di phpMyAdmin / panel hosting
+php artisan serve           # buka http://127.0.0.1:8000/install, pilih MySQL
+php artisan isiplay:demo    # opsional: contoh game dan metode pembayaran
 ```
 
-Run the tests with `php artisan test` (SQLite in memory; they never touch
-your `.env` or `storage/`).
+Jalankan test dengan `php artisan test` (SQLite di memori; tidak pernah
+menyentuh `.env` atau `storage/`).
 
-Build a release with `php artisan isiplay:build`. It writes two zips to
-`build/`: `isiplay-<version>.zip` (installer, for a new store) and
-`isiplay-<version>-update.zip` (app code only, for admin → Sistem →
-Pembaruan). See `docs/UPDATES.md`.
+Buat rilis dengan `php artisan isiplay:build`. Hasilnya dua zip di `build/`:
+`isiplay-<versi>.zip` (installer, untuk toko baru) dan
+`isiplay-<versi>-update.zip` (kode aplikasi saja, untuk admin → Sistem →
+Pembaruan). Lihat [docs/UPDATES.md](docs/UPDATES.md).
 
-## Documentation
+## Dokumentasi
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): code layout, order flow,
-  adapters, homepage sections, installer
-- [docs/THEMES.md](docs/THEMES.md) and [docs/ADDONS.md](docs/ADDONS.md):
-  building themes and add-ons
-- [docs/ROADMAP.md](docs/ROADMAP.md): what's done and what's next
-- [CONTRIBUTING.md](CONTRIBUTING.md): how to add a distributor or payment
-  adapter, coding conventions
+Dokumen untuk developer (sebagian besar berbahasa Inggris):
 
-## Feedback
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): susunan kode, alur pesanan,
+  adapter, section homepage, installer
+- [docs/THEMES.md](docs/THEMES.md) dan [docs/ADDONS.md](docs/ADDONS.md): membuat
+  tema dan add-on
+- [docs/ROADMAP.md](docs/ROADMAP.md): yang sudah selesai dan yang berikutnya
+- [CONTRIBUTING.md](CONTRIBUTING.md): cara menambah adapter distributor atau
+  pembayaran, dan aturan penulisan kode
 
-Bugs and ideas: open an [issue](https://github.com/ilhamzect/isiplay/issues).
-Security problems: see [SECURITY.md](SECURITY.md), never a public issue.
+## Masukan
 
-## License
+Bug dan ide: buka [issue](https://github.com/ilhamzect/isiplay/issues).
+Masalah keamanan: lihat [SECURITY.md](SECURITY.md), jangan lewat issue publik.
 
-[MIT](LICENSE). Bundled third-party assets keep their own licenses (Font
-Awesome Free, Lucide, Bootstrap, jQuery, Slick, Poppins); see the `LICENSE`
-files next to them in `public/vendor/` and `resources/icons/`. Payment and bank
-logos and game names belong to their owners and don't imply a partnership.
+## Lisensi
+
+[MIT](LICENSE). Aset pihak ketiga yang disertakan tetap memakai lisensinya
+masing-masing (Font Awesome Free, Lucide, Bootstrap, jQuery, Slick, Poppins);
+lihat file `LICENSE` di sebelahnya, di `public/vendor/` dan `resources/icons/`.
+Logo pembayaran dan bank serta nama game adalah milik pemiliknya masing-masing
+dan tidak menunjukkan kerja sama.

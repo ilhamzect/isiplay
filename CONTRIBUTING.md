@@ -5,7 +5,7 @@ gateways, and translations are especially welcome.
 
 ## Setup
 
-See "From source" in the [README](README.md). Run `php artisan test` before
+See "Dari source (development)" in the [README](README.md). Run `php artisan test` before
 sending a pull request; every change to money, orders or webhooks needs a test.
 Format PHP with `vendor/bin/pint`.
 
